@@ -1,0 +1,19 @@
+key: ~/.ssh/id_ed25519
+
+gerrits:
+  - dpervushin@git-master.nvidia.com:12001
+  - dpervushin@git-av.nvidia.com:29418
+  - dpervushin@git-p4swmirror.nvidia.com:14006
+
+gitlabs:
+  - dpervushin@gitlab-master.nvidia.com
+
+githubs:
+  - dmitry-pervushin@github.com
+
+ssh_hosts:
+  - dpervushin@localhost
+
+sync_peers:
+  - dimka@d
+  - df

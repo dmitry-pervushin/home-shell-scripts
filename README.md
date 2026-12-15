@@ -14,12 +14,28 @@ cd home-shell-scripts
 - `prj` provides project/build helper functions.
 - `project-vars` contains safe defaults overridden by project-local files.
 - `vars/` contains optional project-specific variable sets.
+- `etc/nv.yaml` configures NVIDIA key uploads and synchronization.
 - `hosts/` contains public host configuration.
 - `hosts/private/` contains secrets and is ignored by Git.
 
 Run `./shell-scripts-install` to copy the profile, commands and defaults into
 the current home directory and link `~/hosts` to this checkout. `make install`
 is still available and delegates to the same script.
+
+The installer also copies `etc/` to `~/etc/`. With `ssh-key-bootstrap` installed,
+run `keys-bootstrap` after loading `prj` to back up and regenerate
+`~/.ssh/id_ed25519`, then upload/synchronize keys using `nv.yaml`:
+
+```sh
+keys-bootstrap
+keys-bootstrap --dry-run --debug
+keys-bootstrap --group=gitlabs,gerrits
+```
+
+The helper uses the checkout's `etc/nv.yaml` when loading `prj` from the checkout,
+or `~/etc/nv.yaml` after installation. Extra arguments are passed through to
+`ssh-key-bootstrap upload`. Sync includes private keys and replaces conflicting
+remote pairs with local copies after backing them up.
 
 After loading `prj`, run `shell-scripts-check` to verify the required command
 line tools and report which optional tools used by common helpers are missing.

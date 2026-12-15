@@ -9,7 +9,7 @@
 # own risk
 #
 
-PRJ_VERSION="20260820_0930"
+PRJ_VERSION="20261215"
 
 [ -r "$HOME/hosts/load-private" ] && . "$HOME/hosts/load-private"
 
@@ -1366,6 +1366,20 @@ function regenerate-ssh-keys() {
 #		scp ${KEYS} ${remote}:/tmp
 #	done
 #	rm ${KEYS}
+}
+
+function keys-bootstrap() {
+	local config="${SCRIPT%/*}/etc/nv.yaml"
+	[ -r "$config" ] || config="$HOME/etc/nv.yaml"
+	if [ ! -r "$config" ]; then
+		echo "Cannot read nv.yaml; run make install to install ~/etc/nv.yaml" >&2
+		return 1
+	fi
+	if ! command -v ssh-key-bootstrap >/dev/null 2>&1; then
+		echo "ssh-key-bootstrap is not installed or is not on PATH" >&2
+		return 1
+	fi
+	ssh-key-bootstrap upload --config "$config" --key "$HOME/.ssh/id_ed25519" --renew-key "$@"
 }
 
 function call-traceprinter() {

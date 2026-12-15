@@ -31,6 +31,9 @@ cp "$script_dir/project-vars" "$HOME/defaults/project-vars"
 chmod 0755 "$HOME/defaults/project-vars"
 touch "$HOME/defaults/dontdiff"
 
+mkdir -p "$HOME/etc"
+cp -R "$script_dir/etc/." "$HOME/etc/"
+
 ln -sfn "$script_dir/hosts" "$HOME/hosts"
 
 echo "Installed to $HOME"
