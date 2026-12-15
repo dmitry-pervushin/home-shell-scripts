@@ -9,7 +9,7 @@
 # own risk
 #
 
-PRJ_VERSION="20261215"
+PRJ_VERSION="20261215_1450"
 
 [ -r "$HOME/hosts/load-private" ] && . "$HOME/hosts/load-private"
 
@@ -589,13 +589,33 @@ function shell-scripts-check() {
 }
 
 function _shell_scripts_repo() {
+	local candidate hosts_target
+
 	if [ -n "${SHELL_SCRIPTS_REPO:-}" ]; then
 		printf '%s\n' "$SHELL_SCRIPTS_REPO"
-	elif [ -e "$HOME/P/home-shell-scripts/.git" ]; then
-		printf '%s\n' "$HOME/P/home-shell-scripts"
-	else
-		printf '%s\n' "$HOME/home-shell-scripts"
+		return
 	fi
+	if [ -n "${SCRIPT:-}" ]; then
+		candidate=${SCRIPT%/*}
+		if [ -e "$candidate/.git" ]; then
+			printf '%s\n' "$candidate"
+			return
+		fi
+	fi
+	if hosts_target=$(_shell_scripts_installed_hosts_target); then
+		candidate=${hosts_target%/*}
+		if [ -e "$candidate/.git" ]; then
+			printf '%s\n' "$candidate"
+			return
+		fi
+	fi
+	for candidate in "$HOME/P/lab/home-shell-scripts" "$HOME/P/home-shell-scripts" "$HOME/home-shell-scripts"; do
+		if [ -e "$candidate/.git" ]; then
+			printf '%s\n' "$candidate"
+			return
+		fi
+	done
+	printf '%s\n' "$HOME/home-shell-scripts"
 }
 
 function _shell_scripts_managed_installed_files() {
@@ -607,7 +627,7 @@ function _shell_scripts_managed_installed_files() {
 	printf '%s\t%s\n' "$repo/project-vars" "$HOME/defaults/project-vars"
 	while IFS= read -r relative; do
 		printf '%s\t%s\n' "$repo/$relative" "$HOME/$relative"
-	done < <(git -C "$repo" ls-files -- bin)
+	done < <(git -C "$repo" ls-files -- bin etc)
 }
 
 function _shell_scripts_canonical_directory() {

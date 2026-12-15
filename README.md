@@ -22,6 +22,14 @@ Run `./shell-scripts-install` to copy the profile, commands and defaults into
 the current home directory and link `~/hosts` to this checkout. `make install`
 is still available and delegates to the same script.
 
+Repository lookup honors `SHELL_SCRIPTS_REPO`, the sourced checkout, the
+installed `~/hosts` link, and the standard checkout locations (including
+`~/P/lab/home-shell-scripts`). To update from a shell with an older resolver:
+
+```sh
+SHELL_SCRIPTS_REPO="$HOME/P/lab/home-shell-scripts" shell-scripts-update
+```
+
 The installer also copies `etc/` to `~/etc/`. With `ssh-key-bootstrap` installed,
 run `keys-bootstrap` after loading `prj` to back up and regenerate
 `~/.ssh/id_ed25519`, then upload/synchronize keys using `nv.yaml`:
